@@ -13,6 +13,10 @@ class FloatingPanel<Content: View>: NSPanel, NSWindowDelegate {
     set {}
   }
 
+  // Swift 6.3.3 crashes while optimizing the synthesized deinit in Release builds.
+  @_optimize(none)
+  deinit {}
+
   init(
     contentRect: NSRect,
     identifier: String = "",
