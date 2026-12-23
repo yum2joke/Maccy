@@ -50,13 +50,17 @@ class Storage {
     garbageCollectionTask = Task { [weak self] in
       do { try await Task.sleep(for: .seconds(5)) } catch { return }
       guard let self else { return }
-      do {
-        try context.save()
-        let keys = Set(try context.fetch(FetchDescriptor<HistoryItemContent>()).compactMap(\.payloadKey))
-        try PayloadStore.shared.collectGarbage(keeping: keys)
-      } catch {
-        NSLog("Cannot collect clipboard payloads: %@", String(describing: error))
-      }
+      collectPayloads()
+    }
+  }
+
+  func collectPayloads() {
+    do {
+      try context.save()
+      let keys = Set(try context.fetch(FetchDescriptor<HistoryItemContent>()).compactMap(\.payloadKey))
+      try PayloadStore.shared.collectGarbage(keeping: keys)
+    } catch {
+      NSLog("Cannot collect clipboard payloads: %@", String(describing: error))
     }
   }
 

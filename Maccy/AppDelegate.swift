@@ -128,6 +128,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   func applicationWillTerminate(_ notification: Notification) {
     if Defaults[.clearOnQuit] {
       AppState.shared.history.clear()
+      // The scheduled collection would not run before the app exits.
+      Storage.shared.collectPayloads()
     }
   }
 
