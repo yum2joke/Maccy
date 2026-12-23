@@ -31,7 +31,8 @@ class AppState: Sendable {
   }
 
   var menuIconText: String {
-    var title = history.firstUnpinnedItem?.text.shortened(to: 100)
+    // Read the item directly: `previewText` would cache the full text of every copy.
+    var title = history.firstUnpinnedItem?.item.previewableText.shortened(to: 100)
       .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     title.unicodeScalars.removeAll(where: CharacterSet.newlines.contains)
     return title.shortened(to: 20)

@@ -88,6 +88,18 @@ extension SharedStateTests {
       #expect(try files(in: .shared).isEmpty)
     }
 
+    @Test("Text is cached only while it is previewed")
+    func textIsCachedOnlyWhilePreviewed() {
+      let decorator = history.add(item([.string: Data("foo".utf8)]))
+
+      #expect(AppState.shared.menuIconText == "foo")
+      #expect(decorator.cachedPreviewText == nil)
+
+      #expect(decorator.previewText.string == "foo")
+      decorator.cleanupPreview()
+      #expect(decorator.cachedPreviewText == nil)
+    }
+
     private func item(_ contents: [NSPasteboard.PasteboardType: Data]) -> HistoryItem {
       let item = HistoryItem()
       Storage.shared.context.insert(item)

@@ -63,7 +63,7 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
   }
 
   @ObservationIgnored
-  private var cachedPreviewText: (version: Int, text: SizedString)?
+  private(set) var cachedPreviewText: (version: Int, text: SizedString)?
 
   /// Changes whenever a content is added, removed, edited or externalized. Reads no payload bytes.
   private var contentsVersion: Int {
@@ -195,6 +195,7 @@ class HistoryItemDecorator: Identifiable, Hashable, HasVisibility {
     previewImageGenerationTask?.cancel()
     previewImageGenerationTask = nil
     previewImage = nil
+    cachedPreviewText = nil
   }
 
   @MainActor
